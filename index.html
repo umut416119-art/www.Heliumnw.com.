@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Helium Network topluluk mağazası, kredi satın alma, destek ve oy verme platformu." />
+  <title>Helium Network | Topluluk Platformu</title>
+  <style>
+    :root {
+      --bg: #080b17;
+      --bg-soft: #10152a;
+      --card: rgba(18, 24, 48, 0.78);
+      --border: rgba(255,255,255,.09);
+      --text: #f6f7ff;
+      --muted: #aeb6d2;
+      --primary: #7c5cff;
+      --primary-2: #3de0d0;
+      --success: #67e8a5;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124,92,255,.25), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(61,224,208,.14), transparent 30%),
+        linear-gradient(180deg, #070913 0%, #0b1020 55%, #090d19 100%);
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,9,19,.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.03em; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid; place-items: center; box-shadow: 0 10px 30px rgba(124,92,255,.35);
+      font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .credit-pill { padding: 10px 14px; border-radius: 999px; background: rgba(124,92,255,.14); border: 1px solid rgba(124,92,255,.35); color: #ded7ff; font-weight: 700; }
+    .menu-btn { display: none; border: 1px solid var(--border); background: var(--card); color: white; padding: 10px 12px; border-radius: 12px; }
+
+    .hero { padding: 92px 0 68px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: center; }
+    .badge { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 999px; background: rgba(61,224,208,.1); border: 1px solid rgba(61,224,208,.22); color: #b9fff7; font-size: 13px; font-weight: 700; }
+    h1 { font-size: clamp(46px, 7vw, 84px); line-height: .98; letter-spacing: -.06em; margin: 20px 0; }
+    .gradient-text { background: linear-gradient(90deg, #fff, #c7bcff 45%, #77f7ec); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 18px; line-height: 1.7; max-width: 680px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { border: 0; border-radius: 14px; padding: 14px 20px; font-weight: 800; cursor: pointer; transition: .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: linear-gradient(135deg, var(--primary), #5f8cff); box-shadow: 0 14px 30px rgba(124,92,255,.25); }
+    .btn-secondary { color: white; background: rgba(255,255,255,.05); border: 1px solid var(--border); }
+    .hero-card { position: relative; padding: 28px; border-radius: 28px; background: linear-gradient(180deg, rgba(22,30,63,.92), rgba(13,18,36,.88)); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card:before { content:""; position:absolute; width:220px; height:220px; right:-70px; top:-70px; background:radial-gradient(circle, rgba(124,92,255,.55), transparent 65%); }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+    .stat { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 28px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    section { padding: 74px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 28px; }
+    .section-head h2 { margin: 0; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.045em; }
+    .section-head p { max-width: 570px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .grid { display: grid; gap: 18px; }
+    .products { grid-template-columns: repeat(3, 1fr); }
+    .card { padding: 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 12px 34px rgba(0,0,0,.18); }
+    .product-card { display: flex; flex-direction: column; min-height: 250px; }
+    .product-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(61,224,208,.18)); border: 1px solid var(--border); font-size: 22px; }
+    .product-card h3 { margin: 20px 0 8px; font-size: 24px; }
+    .product-card p { color: var(--muted); line-height: 1.55; flex: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .price { font-size: 24px; font-weight: 900; }
+    .buy-small { padding: 11px 14px; border-radius: 12px; border: none; cursor: pointer; color: white; background: rgba(124,92,255,.85); font-weight: 800; }
+
+    .credit-box { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .credit-info { padding: 32px; border-radius: 26px; background: linear-gradient(145deg, rgba(124,92,255,.18), rgba(61,224,208,.08)); border: 1px solid var(--border); }
+    .credit-info h3 { font-size: 34px; margin: 0 0 12px; }
+    .credit-info p { color: var(--muted); line-height: 1.65; }
+    .amount-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; }
+    .amount { padding: 18px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); cursor: pointer; color: white; text-align: left; }
+    .amount.active { border-color: rgba(61,224,208,.55); background: rgba(61,224,208,.09); }
+    .amount strong { display: block; font-size: 20px; }
+    .amount span { color: var(--muted); font-size: 13px; }
+    .checkout { padding: 32px; }
+    .checkout label { display: block; color: var(--muted); font-size: 13px; margin: 14px 0 7px; }
+    .checkout input, .checkout textarea { width: 100%; border-radius: 13px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: white; padding: 13px 14px; outline: none; }
+    .summary { margin: 22px 0; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--border); display: flex; justify-content: space-between; }
+
+    .vote-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
+    .vote-card h3 { font-size: 30px; margin-top: 0; }
+    .vote-options { display: grid; gap: 12px; }
+    .vote-option { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,.035); cursor: pointer; }
+    .vote-option:hover { border-color: rgba(124,92,255,.55); }
+    .reward { color: var(--success); font-weight: 800; }
+
+    .support { grid-template-columns: repeat(3, 1fr); }
+    .support .card h3 { margin-top: 0; }
+    .support .card p { color: var(--muted); line-height: 1.6; }
+    footer { padding: 34px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; padding: 14px 18px; border-radius: 14px; background: #11182f; border: 1px solid var(--border); box-shadow: var(--shadow); opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero, .credit-box, .vote-wrap { grid-template-columns: 1fr; }
+      .products, .support { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 16px; right: 16px; padding: 16px; flex-direction: column; align-items: stretch; background: #10152a; border: 1px solid var(--border); border-radius: 16px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+    }
+    @media (max-width: 620px) {
+      .products, .support, .amount-options, .stat-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 58px; }
+      .section-head { align-items: start; flex-direction: column; }
+      h1 { font-size: 49px; }
+      .credit-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#anasayfa"><span class="logo">H</span><span>Helium Network</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#magaza">Mağaza</a>
+        <a href="#kredi">Kredi Satın Al</a>
+        <a href="#destek">Destek</a>
+        <a href="#oyver">Oy Ver</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="credit-pill">Bakiye: <span id="balance">0</span> kredi</div>
+        <button class="menu-btn" id="menuBtn">Menü</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="anasayfa" class="container hero">
+      <div>
+        <span class="badge">● Topluluk odaklı dijital ekosistem</span>
+        <h1><span class="gradient-text">Bağlan. Katıl. Oy Ver. Ödül Kazan.</span></h1>
+        <p>Helium Network topluluk platformunda kredi satın al, mağaza ayrıcalıklarını etkinleştir, topluluk kararlarına oy ver ve Oy Kasa Anahtarı ödülünü kazan.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#kredi">Kredi Satın Al</a>
+          <a class="btn btn-secondary" href="#oyver">Hemen Oy Ver</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="badge">1 kredi = 1 TL</span>
+        <h2 style="font-size:38px;margin:20px 0 8px">Tek bakiye, tüm ayrıcalıklar</h2>
+        <p style="color:var(--muted);line-height:1.65">VIP üyeliklerden sponsor paketine kadar tüm ürünler kredi bakiyesi ile alınır.</p>
+        <div class="stat-grid">
+          <div class="stat"><strong>30</strong><span>VIP başlangıç kredisi</span></div>
+          <div class="stat"><strong>275</strong><span>Sponsor paketi kredisi</span></div>
+          <div class="stat"><strong>1:1</strong><span>Kredi / TL oranı</span></div>
+          <div class="stat"><strong>🎁</strong><span>Oy Kasa Anahtarı ödülü</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="magaza">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="badge">Mağaza</span><h2>Üyelik ve ayrıcalıklar</h2></div>
+          <p>Topluluk içerisindeki görünürlüğünü ve ayrıcalıklarını artırmak için kredi bakiyenle üyelik paketlerinden birini seç.</p>
+        </div>
+        <div class="grid products" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="kredi">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="badge">Kredi Satın Al</span><h2>Bakiyeni saniyeler içinde yükle</h2></div>
+          <p>Demo ödeme akışıdır. Gerçek ödeme altyapısı eklenmeden herhangi bir tahsilat yapılmaz.</p>
+        </div>
+        <div class="credit-box">
+          <div class="credit-info">
+            <h3>1 kredi = 1 TL</h3>
+            <p>İhtiyacın olan kredi miktarını seç. Satın alınan krediler mağaza ürünleri ve topluluk avantajlarında kullanılabilir.</p>
+            <div class="amount-options" id="amountOptions">
+              <button class="amount active" data-amount="30"><strong>30 kredi</strong><span>30 TL</span></button>
+              <button class="amount" data-amount="75"><strong>75 kredi</strong><span>75 TL</span></button>
+              <button class="amount" data-amount="150"><strong>150 kredi</strong><span>150 TL</span></button>
+              <button class="amount" data-amount="275"><strong>275 kredi</strong><span>275 TL</span></button>
+            </div>
+          </div>
+          <div class="card checkout">
+            <h3 style="margin-top:0">Satın alma bilgileri</h3>
+            <label>Ad Soyad</label><input id="name" placeholder="Adınızı yazın" />
+            <label>E-posta</label><input id="email" type="email" placeholder="ornek@mail.com" />
+            <div class="summary"><span>Ödenecek tutar</span><strong><span id="selectedAmount">30</span> TL</strong></div>
+            <button class="btn btn-primary" style="width:100%" id="purchaseBtn">Kredi Satın Al</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oyver">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="badge">Oy Ver</span><h2>Topluluğun geleceğine yön ver</h2></div>
+          <p>Aktif oylamaya katılan kullanıcılar Oy Kasa Anahtarı ödülü kazanır. Her kullanıcı yalnızca bir oy kullanabilir.</p>
+        </div>
+        <div class="vote-wrap">
+          <div class="card vote-card">
+            <h3>Oy verme ödülü</h3>
+            <p style="color:var(--muted);line-height:1.65">Oyun başarıyla kaydedildiğinde hesabına özel bir <strong style="color:white">Oy Kasa Anahtarı</strong> tanımlanır.</p>
+            <div class="stat" style="margin-top:20px"><strong>🗝️ Oy Kasa Anahtarı</strong><span>Topluluk katılım ödülü</span></div>
+          </div>
+          <div class="card vote-card">
+            <h3>Yeni topluluk özelliği hangisi olsun?</h3>
+            <div class="vote-options">
+              <button class="vote-option" data-vote="Topluluk Görevleri"><span>Topluluk Görevleri</span><span>→</span></button>
+              <button class="vote-option" data-vote="Haftalık Ödül Sistemi"><span>Haftalık Ödül Sistemi</span><span>→</span></button>
+              <button class="vote-option" data-vote="Yeni VIP Rozetleri"><span>Yeni VIP Rozetleri</span><span>→</span></button>
+            </div>
+            <p id="voteStatus" class="reward" style="margin-bottom:0"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="destek">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="badge">Destek</span><h2>Yardım merkezi</h2></div>
+          <p>Kredi işlemleri, mağaza ürünleri ve oy verme sistemiyle ilgili sorular için destek kanallarını kullan.</p>
+        </div>
+        <div class="grid support">
+          <div class="card"><h3>💬 Canlı Destek</h3><p>Hızlı sorular için topluluk destek ekibine ulaş.</p><button class="btn btn-secondary" onclick="showToast('Canlı destek yakında aktif olacak.')">Destek Başlat</button></div>
+          <div class="card"><h3>📩 E-posta</h3><p>Detaylı talepler için destek kaydı oluştur.</p><button class="btn btn-secondary" onclick="showToast('E-posta destek formu açıldı.')">Talep Oluştur</button></div>
+          <div class="card"><h3>📚 Sık Sorulanlar</h3><p>Kredi, üyelik ve oy verme hakkında temel bilgilere göz at.</p><button class="btn btn-secondary" onclick="showToast('SSS bölümü demo olarak gösteriliyor.')">SSS'yi Aç</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Helium Network Community. Bu çalışma bağımsız bir demo arayüzüdür ve resmi Helium Foundation sitesi değildir.</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      {name:'VIP', price:30, icon:'⚡', desc:'Temel VIP ayrıcalıkları ve özel profil rozeti.'},
+      {name:'VIP+', price:45, icon:'✨', desc:'Gelişmiş VIP görünürlüğü ve ek topluluk avantajları.'},
+      {name:'MVIP', price:75, icon:'🚀', desc:'Daha yüksek statü, özel etkinlik ve gelişmiş ayrıcalıklar.'},
+      {name:'KVIP', price:100, icon:'💎', desc:'Seçkin kullanıcı statüsü ve özel topluluk erişimi.'},
+      {name:'KVIP+', price:150, icon:'👑', desc:'Premium görünürlük ve kapsamlı ayrıcalık paketi.'},
+      {name:'Sponsor', price:275, icon:'🏆', desc:'En yüksek görünürlük, sponsor rozeti ve özel tanıtım alanı.'}
+    ];
+    let balance = Number(localStorage.getItem('heliumCredits') || 0);
+    let selectedAmount = 30;
+    const balanceEl = document.getElementById('balance');
+    const productGrid = document.getElementById('productGrid');
+    const toast = document.getElementById('toast');
+    balanceEl.textContent = balance;
+
+    products.forEach(p => {
+      const el = document.createElement('article');
+      el.className = 'card product-card';
+      el.innerHTML = `<div class="product-icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><span class="price">${p.price} kredi</span><button class="buy-small">Satın Al</button></div>`;
+      el.querySelector('button').onclick = () => buyProduct(p);
+      productGrid.appendChild(el);
+    });
+
+    function buyProduct(product){
+      if(balance < product.price){ showToast(`${product.name} için yetersiz bakiye. ${product.price - balance} kredi daha gerekiyor.`); return; }
+      balance -= product.price;
+      localStorage.setItem('heliumCredits', balance);
+      balanceEl.textContent = balance;
+      showToast(`${product.name} paketi başarıyla etkinleştirildi.`);
+    }
+
+    document.querySelectorAll('.amount').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.amount').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedAmount = Number(btn.dataset.amount);
+        document.getElementById('selectedAmount').textContent = selectedAmount;
+      });
+    });
+
+    document.getElementById('purchaseBtn').addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ showToast('Lütfen ad soyad ve e-posta alanlarını doldurun.'); return; }
+      balance += selectedAmount;
+      localStorage.setItem('heliumCredits', balance);
+      balanceEl.textContent = balance;
+      showToast(`${selectedAmount} kredi demo bakiyene eklendi.`);
+    });
+
+    document.querySelectorAll('.vote-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(localStorage.getItem('heliumVoted')){ showToast('Bu tarayıcıdan daha önce oy kullanılmış.'); return; }
+        localStorage.setItem('heliumVoted', btn.dataset.vote);
+        localStorage.setItem('heliumVoteKey', 'OY-' + Math.random().toString(36).slice(2,10).toUpperCase());
+        document.getElementById('voteStatus').textContent = `Oyun kaydedildi: ${btn.dataset.vote}. Oy Kasa Anahtarı kazandın!`;
+        showToast('Oy Kasa Anahtarı hesabına tanımlandı.');
+      });
+    });
+
+    const savedVote = localStorage.getItem('heliumVoted');
+    if(savedVote) document.getElementById('voteStatus').textContent = `Daha önce oy verdin: ${savedVote}. Ödülün aktif.`;
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  </script>
+</body>
+</html>
